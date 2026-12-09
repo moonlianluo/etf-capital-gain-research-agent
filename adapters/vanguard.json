@@ -1,0 +1,17 @@
+{
+  "issuer_id": "vanguard",
+  "display_name": "Vanguard",
+  "status": "calibrating",
+  "allowed_domains": ["investor.vanguard.com", "vanguard.com"],
+  "source_priority": ["individual fund official profile"],
+  "metrics": {
+    "REALIZED_GAIN_LOSS": {
+      "native_metric": "REALIZED_GAIN_LOSS",
+      "classification_rule": {"numeric_fields": ["realized_gain_loss"], "explicit_zero_means_no": true}
+    }
+  },
+  "prohibited_shortcuts": [
+    "Do not substitute unrealized gain or ordinary distributions.",
+    "Preserve the sign, unit, as-of date, and reporting period."
+  ]
+}

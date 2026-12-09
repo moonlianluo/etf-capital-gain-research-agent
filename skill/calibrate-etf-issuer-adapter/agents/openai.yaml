@@ -1,0 +1,7 @@
+interface:
+  display_name: "Calibrate ETF Issuer Adapter"
+  short_description: "Teach and verify issuer-specific research workflows"
+  default_prompt: "Use $calibrate-etf-issuer-adapter to review this issuer's official source path and propose a tested adapter update."
+policy:
+  allow_implicit_invocation: true
+

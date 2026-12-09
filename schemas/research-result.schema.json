@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ETF official distribution research result",
+  "type": "object",
+  "required": ["ticker", "issuer_id", "metric", "scope", "evidence_status", "classification", "sources"],
+  "properties": {
+    "ticker": {"type": "string"},
+    "issuer_id": {"type": "string"},
+    "metric": {"type": "string"},
+    "scope": {"type": "string"},
+    "evidence_status": {"enum": ["CONFIRMED", "REVIEW_REQUIRED", "NOT_FOUND", "ACCESS_BLOCKED"]},
+    "classification": {"enum": ["YES", "NO", "UNKNOWN"]},
+    "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]},
+    "classification_reason": {"type": "string"},
+    "review_reasons": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true
+}

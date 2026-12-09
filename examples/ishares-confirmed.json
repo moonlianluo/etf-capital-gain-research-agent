@@ -1,0 +1,33 @@
+{
+  "ticker": "DEMO",
+  "issuer_id": "ishares",
+  "metric": "LONG_TERM_CAPITAL_GAIN",
+  "scope": "YEAR:2025",
+  "evidence_status": "CONFIRMED",
+  "full_required_scope_checked": true,
+  "coverage": {
+    "fund_page_checked": true,
+    "issuer_tax_or_distribution_center_checked": true,
+    "pagination_or_load_more_checked": true,
+    "downloads_checked": true,
+    "footnotes_checked": true
+  },
+  "observations": [
+    {
+      "raw_label": "ST Cap Gains / LT Cap Gains",
+      "raw_value": "0.00 / 0.12",
+      "period": "2025",
+      "st_capital_gain": 0.0,
+      "lt_capital_gain": 0.12,
+      "unit": "USD per share"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ishares.com/example-only",
+      "title": "Synthetic example — not a real fund result",
+      "source_type": "INDIVIDUAL_FUND_PAGE"
+    }
+  ]
+}
+

@@ -1,0 +1,34 @@
+{
+  "issuer_id": "ishares",
+  "display_name": "iShares / BlackRock",
+  "status": "calibrating",
+  "allowed_domains": ["ishares.com"],
+  "source_priority": ["individual fund distribution history", "issuer-hosted official distribution file"],
+  "scope_requirements": {
+    "CURRENT_OR_LATEST": "inspect the latest relevant distribution rows",
+    "YEAR": "inspect every distribution row in the requested year",
+    "FULL_AVAILABLE_HISTORY": "inspect all pages, downloads, hidden rows, and footnotes"
+  },
+  "metrics": {
+    "ORDINARY_DISTRIBUTION": {
+      "native_metric": "INCOME_DISTRIBUTION",
+      "classification_rule": {"numeric_fields": ["ordinary_distribution"], "explicit_zero_means_no": true}
+    },
+    "SHORT_TERM_CAPITAL_GAIN": {
+      "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
+      "classification_rule": {"numeric_fields": ["st_capital_gain"], "explicit_zero_means_no": true}
+    },
+    "LONG_TERM_CAPITAL_GAIN": {
+      "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
+      "classification_rule": {"numeric_fields": ["lt_capital_gain"], "explicit_zero_means_no": true}
+    },
+    "RETURN_OF_CAPITAL": {
+      "native_metric": "RETURN_OF_CAPITAL_DISTRIBUTION",
+      "classification_rule": {"numeric_fields": ["return_of_capital"], "explicit_zero_means_no": true}
+    }
+  },
+  "prohibited_shortcuts": [
+    "Do not treat income or total distribution as capital gain.",
+    "Do not infer zero from a missing ticker or blank field."
+  ]
+}

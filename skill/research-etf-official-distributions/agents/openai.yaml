@@ -1,0 +1,7 @@
+interface:
+  display_name: "ETF Official Distribution Research"
+  short_description: "Collect complete first-party ETF distribution evidence"
+  default_prompt: "Use $research-etf-official-distributions to research this ETF from issuer-owned sources and report any coverage gaps."
+policy:
+  allow_implicit_invocation: true
+

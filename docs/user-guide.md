@@ -1,0 +1,50 @@
+# User guide
+
+## Use with an AI
+
+Install or provide `skill/research-etf-official-distributions` to an AI that can
+browse websites and inspect downloaded files. Ask with tickers, metric, and
+scope:
+
+```text
+Use $research-etf-official-distributions to research short- and long-term
+capital-gain distributions for IVV and VOO for YEAR:2025. Use only issuer-owned
+sources and report incomplete coverage.
+```
+
+The skill guides investigation. The Python engine validates the evidence record
+and prevents an unsupported definitive classification.
+
+## Use as a Python package or CLI
+
+Prepare an evidence JSON record, then run:
+
+```powershell
+etf-research validate evidence.json
+etf-research audit evidence.json
+etf-research classify evidence.json
+```
+
+This mode is useful when another agent, browser automation system, or human
+researcher performs collection.
+
+## Future API shape
+
+The package is intentionally API-ready. A service can expose:
+
+- `POST /research-jobs` — accept tickers, metric, and scope;
+- `GET /research-jobs/{id}` — show progress and blocked sources;
+- `GET /research-jobs/{id}/results` — return structured results;
+- `GET /research-jobs/{id}/evidence` — download the evidence package;
+- `POST /reviews` — approve or correct an interpretation.
+
+The service layer should call the same validation, audit, and classification
+functions rather than implementing separate business rules.
+
+## Choosing a scope
+
+- Use `CURRENT_OR_LATEST` for the most recent issuer-published period.
+- Use `YEAR:YYYY` for a calendar-year question.
+- Use `FULL_AVAILABLE_HISTORY` only when all accessible pages, downloads,
+  hidden rows, and relevant ticker history are checked.
+

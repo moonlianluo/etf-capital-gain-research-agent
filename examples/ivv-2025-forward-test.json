@@ -1,0 +1,43 @@
+{
+  "ticker": "IVV",
+  "issuer_id": "ishares",
+  "metric": "LONG_TERM_CAPITAL_GAIN",
+  "scope": "YEAR:2025",
+  "evidence_status": "REVIEW_REQUIRED",
+  "full_required_scope_checked": false,
+  "coverage": {
+    "fund_page_checked": true,
+    "issuer_tax_or_distribution_center_checked": false,
+    "pagination_or_load_more_checked": true,
+    "downloads_checked": false,
+    "footnotes_checked": true
+  },
+  "observations": [
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-03-18", "lt_capital_gain": 0.0, "unit": "USD per share"},
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-06-16", "lt_capital_gain": 0.0, "unit": "USD per share"},
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-09-16", "lt_capital_gain": 0.0, "unit": "USD per share"},
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-12-16", "lt_capital_gain": 0.0, "unit": "USD per share"}
+  ],
+  "sources": [
+    {
+      "url": "https://www.ishares.com/us/products/239726/ivv",
+      "title": "iShares Core S&P 500 ETF | IVV",
+      "source_type": "INDIVIDUAL_FUND_PAGE",
+      "navigation_path": "Fund page > Distributions",
+      "retrieved_at": "2026-12-09"
+    },
+    {
+      "url": "https://www.ishares.com/us/capital-gains-distributions",
+      "title": "ETF capital gains distribution information | iShares",
+      "source_type": "OFFICIAL_TAX_CENTER",
+      "navigation_path": "Documents > Capital gains distributions",
+      "retrieved_at": "2026-12-09"
+    }
+  ],
+  "review_reasons": [
+    "The separate capital-gains page uses interactive iframe content that was not fully extracted.",
+    "The issuer-hosted distribution schedule download was not inspected.",
+    "The iShares adapter remains calibrating."
+  ]
+}
+

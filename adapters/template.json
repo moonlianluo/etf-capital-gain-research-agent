@@ -1,0 +1,9 @@
+{
+  "issuer_id": "replace-me",
+  "display_name": "Replace Me",
+  "status": "draft",
+  "allowed_domains": [],
+  "source_priority": [],
+  "metrics": {},
+  "prohibited_shortcuts": ["Do not classify until the adapter is calibrated and reviewed."]
+}

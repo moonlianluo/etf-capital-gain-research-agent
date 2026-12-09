@@ -1,0 +1,18 @@
+{
+  "issuer_id": "bondbloxx",
+  "display_name": "BondBloxx",
+  "status": "draft",
+  "allowed_domains": ["bondbloxxetf.com"],
+  "source_priority": ["individual fund official page"],
+  "metrics": {
+    "SHORT_TERM_CAPITAL_GAIN": {
+      "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
+      "classification_rule": {"numeric_fields": ["st_capital_gain"], "explicit_zero_means_no": false}
+    },
+    "LONG_TERM_CAPITAL_GAIN": {
+      "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
+      "classification_rule": {"numeric_fields": ["lt_capital_gain"], "explicit_zero_means_no": false}
+    }
+  },
+  "prohibited_shortcuts": ["Do not automate a negative conclusion until source hierarchy is calibrated."]
+}

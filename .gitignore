@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.venv/
+.tmp/
+.deps/
+dist/
+build/
+*.egg-info/
+evidence/private/
+results/
+
