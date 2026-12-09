@@ -15,6 +15,17 @@ sources and report incomplete coverage.
 The skill guides investigation. The Python engine validates the evidence record
 and prevents an unsupported definitive classification.
 
+For a model-independent handoff, generate a collection plan:
+
+```powershell
+etf-research plan IVV --issuer ishares `
+  --metric LONG_TERM_CAPITAL_GAIN --scope YEAR:2025 > plan.json
+```
+
+Give `plan.json` to any browser-capable AI and require its output to follow
+`schemas/evidence-record.schema.json`. The plan contains the adapter knowledge;
+no provider-specific prompt library is required.
+
 ## Use as a Python package or CLI
 
 Prepare an evidence JSON record, then run:
@@ -30,6 +41,15 @@ etf-research research evidence.json
 collected evidence record; it does not pretend to automate browser collection.
 `normalize-flourish` separates `fund_name`, `ticker`, and `fund_url` while
 preserving `raw_html` and all raw columns.
+
+To collect a ticker row directly from a public issuer embed:
+
+```powershell
+etf-research collect-flourish <embed-url> --ticker BDVL
+```
+
+This produces a collection artifact, not a confirmed conclusion. Review its
+column meanings and footnotes, then map it into an evidence record.
 
 This mode is useful when another agent, browser automation system, or human
 researcher performs collection.

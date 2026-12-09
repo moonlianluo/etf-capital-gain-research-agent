@@ -29,6 +29,19 @@ raw evidence. Deterministic code handles repeatable safety rules: allowed
 domains, required fields, completeness checks, adapter maturity, and final
 classification.
 
+## Collector contract
+
+`etf-research plan` converts a ticker, issuer, metric, and scope into a
+provider-neutral JSON plan. It carries allowed domains, source priority,
+metric maturity, scope-specific coverage, prohibited shortcuts, and the
+observation contract. A browser AI, API worker, or human can execute that plan
+without moving issuer logic into a model-specific prompt.
+
+`collect-flourish` is the first deterministic collector. It retrieves and
+normalizes public issuer-embedded rows, optionally filters a ticker, and always
+returns `REVIEW_REQUIRED`; column mapping and footnote review must occur before
+the rows become confirmed evidence.
+
 Each issuer metric defines its own maturity and coverage requirements for
 `CURRENT_OR_LATEST`, `YEAR`, and `FULL_AVAILABLE_HISTORY`. The result preserves
 a structured finding (`POSITIVE`, `NEGATIVE`, `ZERO`, or `UNKNOWN`) and then derives the

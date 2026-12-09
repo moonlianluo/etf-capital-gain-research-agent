@@ -55,18 +55,21 @@ The framework keeps two layers distinct:
 ```powershell
 python -m pip install -e ".[dev]"
 etf-research validate examples/ishares-confirmed.json
+etf-research plan IVV --issuer ishares --metric LONG_TERM_CAPITAL_GAIN --scope YEAR:2025
 etf-research classify examples/ishares-confirmed.json
 etf-research audit examples/ishares-confirmed.json
 etf-research research examples/ishares-confirmed.json
 etf-research extract-flourish https://flo.uri.sh/visualisation/30160034/embed
 etf-research normalize-flourish https://flo.uri.sh/visualisation/30160034/embed
+etf-research collect-flourish https://flo.uri.sh/visualisation/30160034/embed --ticker BDVL
 python -m pytest -q
 ```
 
-The CLI never visits the web. A browser-capable AI or human researcher collects
-official evidence first, then the CLI validates, audits, and classifies the
-saved record. See [the user guide](docs/user-guide.md) for AI, CLI, and future
-API integration patterns.
+Most CLI commands are offline. `collect-flourish` can retrieve a public embed;
+all other evidence collection remains an explicit browser-agent or human step.
+`plan` produces a provider-neutral job contract that can be given to ChatGPT,
+Claude, Codex, or a custom API worker. The engine then validates, audits, and
+classifies the returned record. See [the user guide](docs/user-guide.md).
 
 ## Research scopes
 
@@ -81,6 +84,7 @@ A result only applies to its stated scope.
 
 ```text
 src/etf_disclosures/      deterministic validation and classification
+                           plus provider-neutral collection planning
 adapters/                 issuer-specific source and interpretation rules
 schemas/                  portable JSON schemas
 examples/                 synthetic evidence records

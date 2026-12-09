@@ -22,6 +22,8 @@ for clarification only when the requested metric cannot be reasonably inferred.
 1. Resolve the ticker, fund name, and issuer from an issuer-owned source.
 2. Load the matching adapter in `../../../adapters/`. If none exists, organize
    evidence with `template.json`, but keep the result `UNKNOWN`.
+   When using the packaged CLI, `etf-research plan` can materialize the same
+   adapter rules as a provider-neutral JSON collection plan.
 3. Follow the adapter's source priority. Search may locate a source, but only an
    issuer-owned fund page or issuer-hosted file may support the conclusion.
 4. Use available browser and document tools to open tabs, expand history,

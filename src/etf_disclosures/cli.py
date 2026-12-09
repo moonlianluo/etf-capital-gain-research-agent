@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .collector import collect_flourish_rows, create_research_plan
 from .engine import audit_record, classify_record, load_adapter, validate_record
 from .flourish import extract_flourish_data, load_source, normalize_capital_gain_rows
 
@@ -26,6 +27,15 @@ def main() -> int:
     research_parser = subparsers.add_parser("research", help="Audit and classify an existing evidence record")
     research_parser.add_argument("record")
     research_parser.add_argument("--adapter", help="Override adapter JSON path")
+    plan_parser = subparsers.add_parser("plan", help="Create a browser-agent collection plan")
+    plan_parser.add_argument("ticker")
+    plan_parser.add_argument("--issuer", required=True)
+    plan_parser.add_argument("--metric", required=True)
+    plan_parser.add_argument("--scope", default="CURRENT_OR_LATEST")
+    plan_parser.add_argument("--adapter", help="Override adapter JSON path")
+    collect_parser = subparsers.add_parser("collect-flourish", help="Collect normalized rows from a public Flourish embed")
+    collect_parser.add_argument("source")
+    collect_parser.add_argument("--ticker")
     args = parser.parse_args()
 
     if args.command == "extract-flourish":
@@ -35,9 +45,22 @@ def main() -> int:
         extracted = extract_flourish_data(load_source(args.source))
         print(json.dumps(normalize_capital_gain_rows(extracted), indent=2, ensure_ascii=False))
         return 0
+    if args.command == "collect-flourish":
+        print(json.dumps(collect_flourish_rows(args.source, args.ticker), indent=2, ensure_ascii=False))
+        return 0
+
+    project_root = Path(__file__).resolve().parents[2]
+    if args.command == "plan":
+        adapter_path = Path(args.adapter) if args.adapter else project_root / "adapters" / f"{args.issuer}.json"
+        adapter = load_adapter(adapter_path)
+        try:
+            output = create_research_plan(args.ticker, args.issuer, args.metric, args.scope, adapter)
+        except ValueError as error:
+            parser.error(str(error))
+        print(json.dumps(output, indent=2, ensure_ascii=False))
+        return 0
 
     record = _read_json(args.record)
-    project_root = Path(__file__).resolve().parents[2]
     adapter_path = Path(args.adapter) if args.adapter else project_root / "adapters" / f"{record['issuer_id']}.json"
     adapter = load_adapter(adapter_path)
 

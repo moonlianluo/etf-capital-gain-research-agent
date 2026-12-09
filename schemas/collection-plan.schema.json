@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ETF official-distribution collection plan",
+  "type": "object",
+  "required": ["request", "adapter", "collection", "completion_rule", "observation_contract"],
+  "properties": {
+    "request": {
+      "type": "object",
+      "required": ["ticker", "issuer_id", "metric", "scope", "source_policy"],
+      "properties": {
+        "ticker": {"type": "string", "minLength": 1},
+        "issuer_id": {"type": "string", "minLength": 1},
+        "metric": {"type": "string", "minLength": 1},
+        "scope": {"type": "string"},
+        "source_policy": {"const": "ISSUER_ONLY"}
+      }
+    },
+    "adapter": {"type": "object"},
+    "collection": {
+      "type": "object",
+      "required": ["allowed_domains", "required_coverage_checks", "prohibited_shortcuts"]
+    },
+    "completion_rule": {"type": "string"},
+    "observation_contract": {"type": "object"}
+  }
+}
