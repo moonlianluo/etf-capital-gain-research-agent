@@ -1,0 +1,49 @@
+{
+  "ticker": "BDVL",
+  "issuer_id": "ishares",
+  "metric": "LONG_TERM_CAPITAL_GAIN",
+  "scope": "YEAR:2026",
+  "evidence_status": "REVIEW_REQUIRED",
+  "full_required_scope_checked": false,
+  "coverage": {
+    "fund_page_checked": false,
+    "issuer_tax_or_distribution_center_checked": true,
+    "pagination_or_load_more_checked": true,
+    "downloads_checked": false,
+    "footnotes_checked": false
+  },
+  "observations": [
+    {
+      "raw_label": "Short-Term Cap Gains / Long-Term Cap Gains / Total Cap Gains",
+      "raw_value": "0.039932 / 0.183738 / 0.223670",
+      "period": "2026-06-15",
+      "st_capital_gain": 0.039932,
+      "lt_capital_gain": 0.183738,
+      "total_capital_gain": 0.22367,
+      "unit": "USD per share",
+      "payable_date": "2026-06-18"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ishares.com/us/capital-gains-distributions",
+      "title": "ETF capital gains distribution information | iShares",
+      "source_type": "OFFICIAL_TAX_CENTER",
+      "navigation_path": "Capital gains distributions > 2026 final mid-year capital gains",
+      "retrieved_at": "2026-12-09"
+    },
+    {
+      "url": "https://flo.uri.sh/visualisation/30160034/embed",
+      "title": "2026 final mid-year cap gains",
+      "source_type": "ISSUER_EMBEDDED_VISUALIZATION",
+      "navigation_path": "Embedded by the iShares official capital-gains page",
+      "retrieved_at": "2026-12-09"
+    }
+  ],
+  "review_reasons": [
+    "The individual BDVL fund page has not yet been cross-checked.",
+    "The visualization footnotes and any downloadable source have not yet been fully reviewed.",
+    "The iShares adapter remains calibrating."
+  ]
+}
+

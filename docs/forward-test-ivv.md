@@ -52,3 +52,12 @@ fully checked.
 4. Distinguish ordinary income, ST gains, LT gains, and return of capital even
    when they appear in one table.
 
+## Positive companion case
+
+The same official capital-gains page embeds a Flourish visualization titled
+`2026 final mid-year cap gains`. Its public data object contains a positive
+BDVL row: ST capital gain `0.039932`, LT capital gain `0.183738`, and total
+capital gain `0.223670` per share. This is retained as a positive calibration
+candidate rather than a verified result until its fund page and footnotes are
+cross-checked.
+

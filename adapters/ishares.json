@@ -2,7 +2,7 @@
   "issuer_id": "ishares",
   "display_name": "iShares / BlackRock",
   "status": "calibrating",
-  "allowed_domains": ["ishares.com"],
+  "allowed_domains": ["ishares.com", "flo.uri.sh"],
   "source_priority": ["individual fund distribution history", "issuer-hosted official distribution file"],
   "scope_requirements": {
     "CURRENT_OR_LATEST": "inspect the latest relevant distribution rows",

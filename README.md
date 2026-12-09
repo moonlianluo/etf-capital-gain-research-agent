@@ -57,6 +57,7 @@ python -m pip install -e ".[dev]"
 etf-research validate examples/ishares-confirmed.json
 etf-research classify examples/ishares-confirmed.json
 etf-research audit examples/ishares-confirmed.json
+etf-research extract-flourish https://flo.uri.sh/visualisation/30160034/embed
 python -m pytest -q
 ```
 
@@ -108,13 +109,18 @@ An unverified adapter can organize evidence but cannot emit `YES` or `NO`.
 
 ## Current status
 
-This is a local v0.1 framework. The iShares and Vanguard adapters remain
+This is a v0.1 framework. The iShares and Vanguard adapters remain
 `calibrating`, and BondBloxx remains `draft`; real issuer research should stay
 `UNKNOWN` until approved cases justify marking an adapter `verified`.
 
 The first documented forward test is [IVV for 2025](docs/forward-test-ivv.md).
 It intentionally remains `REVIEW_REQUIRED` because not every official source
 path was fully extracted.
+
+The CLI can also extract the public data object from issuer-embedded Flourish
+visualizations. The live parser was forward-tested against iShares' 2026
+mid-year capital-gains visualization and recovered positive BDVL, BIDD, BILT,
+and IALT rows without treating them as verified adapter outcomes.
 
 ## License
 
