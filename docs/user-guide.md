@@ -23,10 +23,20 @@ Prepare an evidence JSON record, then run:
 etf-research validate evidence.json
 etf-research audit evidence.json
 etf-research classify evidence.json
+etf-research research evidence.json
 ```
+
+`research` returns the audit and result together. It operates on an already
+collected evidence record; it does not pretend to automate browser collection.
+`normalize-flourish` separates `fund_name`, `ticker`, and `fund_url` while
+preserving `raw_html` and all raw columns.
 
 This mode is useful when another agent, browser automation system, or human
 researcher performs collection.
+
+Each observation must state whether its value is `EXPLICIT_VALUE`,
+`EXPLICIT_ZERO`, `NOT_APPLICABLE`, `NOT_REPORTED`, `MISSING`, or
+`DASH_UNDEFINED`. Do not store a dash or blank as numeric zero.
 
 ## Future API shape
 

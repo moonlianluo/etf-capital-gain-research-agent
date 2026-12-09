@@ -12,6 +12,9 @@ from urllib.request import Request, urlopen
 DATA_PATTERN = re.compile(r"_Flourish_data\s*=\s*(\{.*?\});", re.DOTALL)
 TITLE_PATTERN = re.compile(r"<title>(.*?)</title>", re.DOTALL | re.IGNORECASE)
 DATE_PATTERN = re.compile(r"new Date\((\d+)\)")
+HREF_PATTERN = re.compile(r'href=["\']([^"\']+)["\']', re.IGNORECASE)
+BOLD_PATTERN = re.compile(r"<b[^>]*>(.*?)</b>", re.IGNORECASE | re.DOTALL)
+TAG_PATTERN = re.compile(r"<[^>]+>")
 
 
 def _date_literal(match: re.Match[str]) -> str:
@@ -44,4 +47,28 @@ def load_source(source: str) -> str:
         with urlopen(request, timeout=30) as response:
             return response.read().decode("utf-8")
     return Path(source).read_text(encoding="utf-8")
+
+
+def parse_fund_cell(raw_html: str) -> dict[str, str | None]:
+    """Split an issuer's linked fund cell without discarding the original HTML."""
+    href = HREF_PATTERN.search(raw_html)
+    bold = BOLD_PATTERN.search(raw_html)
+    plain = " ".join(unescape(TAG_PATTERN.sub("", raw_html)).split())
+    ticker = " ".join(TAG_PATTERN.sub("", bold.group(1)).split()) if bold else None
+    fund_name = plain
+    if ticker:
+        suffix = re.compile(rf"\s*\(\s*{re.escape(ticker)}\s*\)\s*$", re.IGNORECASE)
+        fund_name = suffix.sub("", plain).strip()
+    return {"fund_name": fund_name or None, "ticker": ticker, "fund_url": href.group(1) if href else None,
+            "raw_html": raw_html}
+
+
+def normalize_capital_gain_rows(extracted: dict[str, Any]) -> dict[str, Any]:
+    """Normalize common issuer Flourish capital-gain rows while preserving raw columns."""
+    normalized = []
+    for row in extracted.get("data", {}).get("rows", []):
+        columns = row.get("columns", [])
+        fund = parse_fund_cell(str(columns[0])) if columns else parse_fund_cell("")
+        normalized.append({**fund, "columns": columns[1:], "raw_columns": columns})
+    return {"title": extracted.get("title"), "rows": normalized}
 

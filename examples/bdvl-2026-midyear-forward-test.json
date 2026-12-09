@@ -17,6 +17,7 @@
       "raw_label": "Short-Term Cap Gains / Long-Term Cap Gains / Total Cap Gains",
       "raw_value": "0.039932 / 0.183738 / 0.223670",
       "period": "2026-06-15",
+      "value_state": "EXPLICIT_VALUE",
       "st_capital_gain": 0.039932,
       "lt_capital_gain": 0.183738,
       "total_capital_gain": 0.22367,

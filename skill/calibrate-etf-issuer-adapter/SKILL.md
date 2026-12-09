@@ -18,7 +18,8 @@ For each case, record:
 - research scope and reporting period;
 - raw labels, values, units, dates, and nearby footnotes;
 - alternative official sources and any conflict;
-- proposed native metric and classification rule;
+- proposed native metric, metric-level maturity, per-scope coverage, and
+  classification rule;
 - unresolved questions and proposed adapter change.
 
 ## Maturity
@@ -43,4 +44,8 @@ For each case, record:
 Never encode an unverified user recollection as official evidence. It may guide
 which case to investigate, but the adapter must document the issuer-owned
 source and the approved interpretation.
+
+Promote metrics independently. Do not mark every metric verified because one
+issuer path works. Define how explicit zero differs from a dash, missing value,
+not-reported value, and not-applicable value before allowing `NO`.
 

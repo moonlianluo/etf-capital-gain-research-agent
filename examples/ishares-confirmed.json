@@ -17,6 +17,7 @@
       "raw_label": "ST Cap Gains / LT Cap Gains",
       "raw_value": "0.00 / 0.12",
       "period": "2025",
+      "value_state": "EXPLICIT_VALUE",
       "st_capital_gain": 0.0,
       "lt_capital_gain": 0.12,
       "unit": "USD per share"

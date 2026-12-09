@@ -6,8 +6,14 @@
   "source_priority": ["individual fund official profile"],
   "metrics": {
     "REALIZED_GAIN_LOSS": {
+      "status": "calibrating",
       "native_metric": "REALIZED_GAIN_LOSS",
-      "classification_rule": {"numeric_fields": ["realized_gain_loss"], "explicit_zero_means_no": true}
+      "classification_rule": {"numeric_fields": ["realized_gain_loss"], "explicit_zero_means_no": true},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
     }
   },
   "prohibited_shortcuts": [

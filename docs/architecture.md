@@ -29,6 +29,15 @@ raw evidence. Deterministic code handles repeatable safety rules: allowed
 domains, required fields, completeness checks, adapter maturity, and final
 classification.
 
+Each issuer metric defines its own maturity and coverage requirements for
+`CURRENT_OR_LATEST`, `YEAR`, and `FULL_AVAILABLE_HISTORY`. The result preserves
+a structured finding (`POSITIVE`, `NEGATIVE`, `ZERO`, or `UNKNOWN`) and then derives the
+convenience classification (`YES`, `NO`, or `UNKNOWN`).
+
+Observation value states are explicit. `EXPLICIT_ZERO` is the only zero state;
+`NOT_APPLICABLE`, `NOT_REPORTED`, `MISSING`, and `DASH_UNDEFINED` cannot support
+a negative conclusion.
+
 ## Why collection is not hidden inside the classifier
 
 Issuer websites change frequently and may require interactive browser actions.

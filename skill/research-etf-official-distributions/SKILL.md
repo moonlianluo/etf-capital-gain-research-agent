@@ -28,10 +28,11 @@ for clarification only when the requested metric cannot be reasonably inferred.
    inspect pagination, and download relevant PDF, CSV, or Excel files.
 5. Capture issuer-native evidence before interpretation: raw label/value, unit,
    date, period, footnote, URL, title, navigation path, and retrieval time.
-6. Record coverage checks and every material access failure. A missing ticker,
-   blank, undefined dash, blocked page, or incomplete history is not zero.
-7. Validate and audit the evidence record with the project CLI. Classify only
-   through the verified adapter rule.
+6. Record the metric's adapter-defined coverage checks and every material
+   access failure. Assign every observation an explicit value state. A missing
+   ticker, blank, undefined dash, blocked page, or incomplete history is not zero.
+7. Run `etf-research research <record.json>` to audit and classify the saved
+   evidence. Classify only through a verified metric rule.
 8. Report the answer, exact scope, evidence status, adapter status, direct
    official links, raw observations, coverage gaps, and review reasons.
 
@@ -52,8 +53,10 @@ for clarification only when the requested metric cannot be reasonably inferred.
 - Do not claim a historical absence from a current-period lookup.
 - Do not replace inaccessible first-party evidence with an aggregator and call
   the result confirmed.
-- `YES` or `NO` requires confirmed evidence, complete requested scope, and a
-  verified adapter. Otherwise return `UNKNOWN` with a useful reason.
+- `NO` requires `EXPLICIT_ZERO`; `NOT_APPLICABLE`, `NOT_REPORTED`, `MISSING`,
+  and `DASH_UNDEFINED` remain `UNKNOWN`.
+- `YES` or `NO` requires confirmed evidence, complete adapter-defined coverage,
+  and a verified metric adapter. Otherwise return `UNKNOWN` with a useful reason.
 
 For a missing, stale, or disputed adapter, use
 `$calibrate-etf-issuer-adapter`.

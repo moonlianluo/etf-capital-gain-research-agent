@@ -4,6 +4,17 @@
   "status": "draft",
   "allowed_domains": [],
   "source_priority": [],
-  "metrics": {},
+  "metrics": {
+    "REPLACE_ME": {
+      "status": "draft",
+      "native_metric": "REPLACE_ME",
+      "classification_rule": {"numeric_fields": ["replace_me"], "explicit_zero_means_no": false},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
+    }
+  },
   "prohibited_shortcuts": ["Do not classify until the adapter is calibrated and reviewed."]
 }

@@ -13,10 +13,10 @@
     "footnotes_checked": true
   },
   "observations": [
-    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-03-18", "lt_capital_gain": 0.0, "unit": "USD per share"},
-    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-06-16", "lt_capital_gain": 0.0, "unit": "USD per share"},
-    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-09-16", "lt_capital_gain": 0.0, "unit": "USD per share"},
-    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-12-16", "lt_capital_gain": 0.0, "unit": "USD per share"}
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-03-18", "value_state": "EXPLICIT_ZERO", "lt_capital_gain": 0.0, "unit": "USD per share"},
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-06-16", "value_state": "EXPLICIT_ZERO", "lt_capital_gain": 0.0, "unit": "USD per share"},
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-09-16", "value_state": "EXPLICIT_ZERO", "lt_capital_gain": 0.0, "unit": "USD per share"},
+    {"raw_label": "LT Cap Gains", "raw_value": "$0.000000", "period": "2025-12-16", "value_state": "EXPLICIT_ZERO", "lt_capital_gain": 0.0, "unit": "USD per share"}
   ],
   "sources": [
     {

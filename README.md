@@ -57,7 +57,9 @@ python -m pip install -e ".[dev]"
 etf-research validate examples/ishares-confirmed.json
 etf-research classify examples/ishares-confirmed.json
 etf-research audit examples/ishares-confirmed.json
+etf-research research examples/ishares-confirmed.json
 etf-research extract-flourish https://flo.uri.sh/visualisation/30160034/embed
+etf-research normalize-flourish https://flo.uri.sh/visualisation/30160034/embed
 python -m pytest -q
 ```
 
@@ -95,7 +97,8 @@ docs/                     product, workflow, and integration documentation
 3. Add one ordinary case and one edge case as regression fixtures.
 4. Mark the adapter `verified` only after its interpretation has been reviewed.
 
-An unverified adapter can organize evidence but cannot emit `YES` or `NO`.
+Maturity is tracked per metric. An unverified metric can organize evidence but
+cannot emit `YES` or `NO`, even when another metric for that issuer is verified.
 
 ## Boundaries
 

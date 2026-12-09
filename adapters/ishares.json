@@ -11,20 +11,44 @@
   },
   "metrics": {
     "ORDINARY_DISTRIBUTION": {
+      "status": "calibrating",
       "native_metric": "INCOME_DISTRIBUTION",
-      "classification_rule": {"numeric_fields": ["ordinary_distribution"], "explicit_zero_means_no": true}
+      "classification_rule": {"numeric_fields": ["ordinary_distribution"], "explicit_zero_means_no": true},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "pagination_or_load_more_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "pagination_or_load_more_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
     },
     "SHORT_TERM_CAPITAL_GAIN": {
+      "status": "calibrating",
       "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
-      "classification_rule": {"numeric_fields": ["st_capital_gain"], "explicit_zero_means_no": true}
+      "classification_rule": {"numeric_fields": ["st_capital_gain"], "explicit_zero_means_no": true},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "pagination_or_load_more_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "pagination_or_load_more_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
     },
     "LONG_TERM_CAPITAL_GAIN": {
+      "status": "calibrating",
       "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
-      "classification_rule": {"numeric_fields": ["lt_capital_gain"], "explicit_zero_means_no": true}
+      "classification_rule": {"numeric_fields": ["lt_capital_gain"], "explicit_zero_means_no": true},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "pagination_or_load_more_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "issuer_tax_or_distribution_center_checked", "pagination_or_load_more_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
     },
     "RETURN_OF_CAPITAL": {
+      "status": "calibrating",
       "native_metric": "RETURN_OF_CAPITAL_DISTRIBUTION",
-      "classification_rule": {"numeric_fields": ["return_of_capital"], "explicit_zero_means_no": true}
+      "classification_rule": {"numeric_fields": ["return_of_capital"], "explicit_zero_means_no": true},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "pagination_or_load_more_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "pagination_or_load_more_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
     }
   },
   "prohibited_shortcuts": [

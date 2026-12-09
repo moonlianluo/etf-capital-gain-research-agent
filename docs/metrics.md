@@ -5,6 +5,10 @@ metric, and each issuer adapter explicitly declares which metrics it can
 interpret. Unsupported combinations stay unresolved instead of borrowing a
 rule from another issuer or field.
 
+Maturity and required coverage belong to each metric, not only to the issuer.
+An issuer may therefore have a verified distribution metric while a realized
+gain/loss metric remains calibrating. Coverage also changes by requested scope.
+
 ## Initial distribution metrics
 
 - `ORDINARY_DISTRIBUTION`

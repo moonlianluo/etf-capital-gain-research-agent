@@ -6,12 +6,24 @@
   "source_priority": ["individual fund official page"],
   "metrics": {
     "SHORT_TERM_CAPITAL_GAIN": {
+      "status": "draft",
       "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
-      "classification_rule": {"numeric_fields": ["st_capital_gain"], "explicit_zero_means_no": false}
+      "classification_rule": {"numeric_fields": ["st_capital_gain"], "explicit_zero_means_no": false},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "pagination_or_load_more_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "pagination_or_load_more_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
     },
     "LONG_TERM_CAPITAL_GAIN": {
+      "status": "draft",
       "native_metric": "CAPITAL_GAIN_DISTRIBUTION",
-      "classification_rule": {"numeric_fields": ["lt_capital_gain"], "explicit_zero_means_no": false}
+      "classification_rule": {"numeric_fields": ["lt_capital_gain"], "explicit_zero_means_no": false},
+      "coverage_by_scope": {
+        "CURRENT_OR_LATEST": ["fund_page_checked", "footnotes_checked"],
+        "YEAR": ["fund_page_checked", "pagination_or_load_more_checked", "footnotes_checked"],
+        "FULL_AVAILABLE_HISTORY": ["fund_page_checked", "pagination_or_load_more_checked", "downloads_checked", "footnotes_checked", "ticker_history_checked"]
+      }
     }
   },
   "prohibited_shortcuts": ["Do not automate a negative conclusion until source hierarchy is calibrated."]
