@@ -62,6 +62,7 @@ etf-research research examples/ishares-confirmed.json
 etf-research extract-flourish https://flo.uri.sh/visualisation/30160034/embed
 etf-research normalize-flourish https://flo.uri.sh/visualisation/30160034/embed
 etf-research collect-flourish https://flo.uri.sh/visualisation/30160034/embed --ticker BDVL
+etf-research serve
 python -m pytest -q
 ```
 
@@ -70,6 +71,9 @@ all other evidence collection remains an explicit browser-agent or human step.
 `plan` produces a provider-neutral job contract that can be given to ChatGPT,
 Claude, Codex, or a custom API worker. The engine then validates, audits, and
 classifies the returned record. See [the user guide](docs/user-guide.md).
+
+The local API exposes plan creation, allowlisted Flourish collection, and
+evidence research at `http://127.0.0.1:8787`. See [the API guide](docs/api.md).
 
 ## Research scopes
 

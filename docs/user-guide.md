@@ -51,6 +51,16 @@ etf-research collect-flourish <embed-url> --ticker BDVL
 This produces a collection artifact, not a confirmed conclusion. Review its
 column meanings and footnotes, then map it into an evidence record.
 
+## Use as a local API worker
+
+```powershell
+etf-research serve
+```
+
+Applications can call `POST /v1/plans`, `POST /v1/collect/flourish`, and
+`POST /v1/research`. The default listener is localhost-only and unauthenticated.
+See [the API guide](api.md) for request bodies and deployment boundaries.
+
 This mode is useful when another agent, browser automation system, or human
 researcher performs collection.
 
@@ -58,9 +68,9 @@ Each observation must state whether its value is `EXPLICIT_VALUE`,
 `EXPLICIT_ZERO`, `NOT_APPLICABLE`, `NOT_REPORTED`, `MISSING`, or
 `DASH_UNDEFINED`. Do not store a dash or blank as numeric zero.
 
-## Future API shape
+## Future durable-job API
 
-The package is intentionally API-ready. A service can expose:
+For long-running and batch collection, a later service can add:
 
 - `POST /research-jobs` — accept tickers, metric, and scope;
 - `GET /research-jobs/{id}` — show progress and blocked sources;

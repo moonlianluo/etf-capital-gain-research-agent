@@ -42,6 +42,14 @@ normalizes public issuer-embedded rows, optionally filters a ticker, and always
 returns `REVIEW_REQUIRED`; column mapping and footnote review must occur before
 the rows become confirmed evidence.
 
+## Local API boundary
+
+The standard-library HTTP worker exposes the same plan, collection, audit, and
+classification functions without duplicating business rules. It defaults to
+localhost, limits JSON bodies to 1 MB, and applies issuer-domain allowlists to
+network collection. It intentionally has no public-deployment authentication;
+that belongs in a deployment adapter or gateway.
+
 Each issuer metric defines its own maturity and coverage requirements for
 `CURRENT_OR_LATEST`, `YEAR`, and `FULL_AVAILABLE_HISTORY`. The result preserves
 a structured finding (`POSITIVE`, `NEGATIVE`, `ZERO`, or `UNKNOWN`) and then derives the

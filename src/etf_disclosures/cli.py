@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .api import serve
 from .collector import collect_flourish_rows, create_research_plan
 from .engine import audit_record, classify_record, load_adapter, validate_record
 from .flourish import extract_flourish_data, load_source, normalize_capital_gain_rows
@@ -36,6 +37,9 @@ def main() -> int:
     collect_parser = subparsers.add_parser("collect-flourish", help="Collect normalized rows from a public Flourish embed")
     collect_parser.add_argument("source")
     collect_parser.add_argument("--ticker")
+    serve_parser = subparsers.add_parser("serve", help="Run the local JSON API worker")
+    serve_parser.add_argument("--host", default="127.0.0.1")
+    serve_parser.add_argument("--port", type=int, default=8787)
     args = parser.parse_args()
 
     if args.command == "extract-flourish":
@@ -47,6 +51,9 @@ def main() -> int:
         return 0
     if args.command == "collect-flourish":
         print(json.dumps(collect_flourish_rows(args.source, args.ticker), indent=2, ensure_ascii=False))
+        return 0
+    if args.command == "serve":
+        serve(args.host, args.port)
         return 0
 
     project_root = Path(__file__).resolve().parents[2]
