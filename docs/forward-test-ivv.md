@@ -61,3 +61,10 @@ capital gain `0.223670` per share. This is retained as a positive calibration
 candidate rather than a verified result until its fund page and footnotes are
 cross-checked.
 
+The BDVL fund page was subsequently cross-checked and showed the same
+2026-06-15 values: ST `0.039932`, LT `0.183738`, and total `0.223670`. It also
+showed a positive 2025 distribution and disclosed that the product operated as
+an open-end mutual fund before 2025-09-12. This creates an additional
+full-history requirement: predecessor product structures and ticker histories
+must be recorded rather than silently treated as ordinary ETF history.
+

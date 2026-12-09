@@ -6,7 +6,7 @@
   "evidence_status": "REVIEW_REQUIRED",
   "full_required_scope_checked": false,
   "coverage": {
-    "fund_page_checked": false,
+    "fund_page_checked": true,
     "issuer_tax_or_distribution_center_checked": true,
     "pagination_or_load_more_checked": true,
     "downloads_checked": false,
@@ -26,6 +26,13 @@
   ],
   "sources": [
     {
+      "url": "https://www.ishares.com/us/products/345327/ishares-disciplined-volatility-equity-active-etf",
+      "title": "iShares Disciplined Volatility Equity Active ETF | BDVL",
+      "source_type": "INDIVIDUAL_FUND_PAGE",
+      "navigation_path": "Fund page > Distributions",
+      "retrieved_at": "2026-12-09"
+    },
+    {
       "url": "https://www.ishares.com/us/capital-gains-distributions",
       "title": "ETF capital gains distribution information | iShares",
       "source_type": "OFFICIAL_TAX_CENTER",
@@ -41,8 +48,8 @@
     }
   ],
   "review_reasons": [
-    "The individual BDVL fund page has not yet been cross-checked.",
     "The visualization footnotes and any downloadable source have not yet been fully reviewed.",
+    "BDVL operated as an open-end mutual fund before 2025-09-12; full-history research must account for the predecessor structure.",
     "The iShares adapter remains calibrating."
   ]
 }
