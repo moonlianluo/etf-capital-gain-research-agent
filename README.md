@@ -1,157 +1,245 @@
-# ETF Official Distribution Research Agent
+# ETF Distribution Research Agent
 
-General-purpose AI assistants often stop at search snippets, miss hidden
-distribution tables, fail to open issuer documents, or interpret missing
-information as zero. This project gives AI systems issuer-specific navigation
-guidance, completeness checks, and evidence-preserving outputs for researching
-ETF distributions from first-party sources.
+[![tests](https://github.com/moonlianluo/etf-capital-gain-research-agent/actions/workflows/test.yml/badge.svg)](https://github.com/moonlianluo/etf-capital-gain-research-agent/actions/workflows/test.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Status: beta](https://img.shields.io/badge/status-beta-orange.svg)](#project-status)
 
-Its initial focus is capital-gain information: short-term and long-term capital
-gain distributions and issuer-defined realized gain/loss fields. It can later
-support ordinary income, return of capital, qualified-dividend information, and
-distribution calendars without weakening the evidence rules.
+An evidence-first research harness for ETF distributions. It collects issuer
+data, records what was actually checked, and refuses to turn missing or blocked
+information into a zero.
 
-## Problem and purpose
+The repository includes a Python engine, issuer adapters, live collectors, a
+local HTTP API, MCP tools, and an installable ChatGPT/Codex skill.
 
-The hard part is rarely calculating whether a number is positive. The hard
-part is finding the correct fund-level page or issuer-hosted file, opening
-dynamic tabs and downloads, checking the complete requested period, preserving
-the issuer's terminology, and refusing to turn an access failure into a zero.
+## Why this exists
 
-The agent therefore has two jobs:
+ETF distribution research is harder than finding a number in a search result.
+The relevant value may sit behind pagination, a download, an embedded
+visualization, or a footnote. Similar labels can also mean different things:
+income, realized gain/loss, and capital-gain distributions are not
+interchangeable.
 
-1. Help a browser-capable AI collect complete first-party evidence using an
-   issuer adapter.
-2. Use deterministic code to validate, audit, normalize, and report the saved
-   evidence.
+This project keeps the source evidence separate from the final classification.
+Every result carries its scope, raw observations, source URLs, coverage checks,
+adapter maturity, and reasons for review.
 
-It is a research protocol and evidence engine, not a tax estimator, investment
-recommendation system, or capital-gain forecast.
+## What works today
 
-## How it works
+| Capability | Status |
+| --- | --- |
+| iShares fund-page distribution tables | Live |
+| iShares Capital Gains Center and Flourish embeds | Live |
+| Automatic ticker resolution | IVV and BDVL |
+| Evidence validation and coverage audit | Live |
+| `YES / NO / UNKNOWN` classification | Live for verified metric rules |
+| CLI and local JSON API | Live |
+| MCP tools for ChatGPT and Codex | Live |
+| Installable Skill/Plugin package | Live |
+| Vanguard adapter | Calibrating |
+| BondBloxx adapter | Draft |
+| Hosted web application | Planned |
 
-```text
-research request
-      |
-      v
-issuer adapter -> official-source investigation -> coverage check -> evidence record
-                                                   |
-                                                   v
-                                          validation + classification
-                                                   |
-                                                   v
-                                   YES / NO / UNKNOWN + audit trail
-```
-
-The framework keeps two layers distinct:
-
-1. **Issuer-native evidence** — the exact label, value, unit, date, period,
-   source URL, and nearby notes found on an official issuer page or file.
-2. **Normalized conclusion** — a classification produced only when a verified
-   issuer adapter and complete evidence support it.
+The collectors can produce confirmed issuer evidence while a normalized result
+remains `UNKNOWN`. The usual cause is a metric rule awaiting golden-case review.
 
 ## Quick start
 
 ```powershell
+git clone https://github.com/moonlianluo/etf-capital-gain-research-agent.git
+cd etf-capital-gain-research-agent
 python -m pip install -e ".[dev]"
-etf-research validate examples/ishares-confirmed.json
-etf-research plan IVV --issuer ishares --metric LONG_TERM_CAPITAL_GAIN --scope YEAR:2025
-etf-research run IVV --metric LONG_TERM_CAPITAL_GAIN --scope CURRENT_OR_LATEST
-etf-research classify examples/ishares-confirmed.json
-etf-research audit examples/ishares-confirmed.json
-etf-research research examples/ishares-confirmed.json
-etf-research extract-flourish https://flo.uri.sh/visualisation/30160034/embed
-etf-research normalize-flourish https://flo.uri.sh/visualisation/30160034/embed
-etf-research collect-flourish https://flo.uri.sh/visualisation/30160034/embed --ticker BDVL
-etf-research research-ishares https://www.ishares.com/us/products/239726/ivv --ticker IVV --metric ORDINARY_DISTRIBUTION
-etf-research serve
-python scripts/build_plugin_zip.py
-python -m pytest -q
 ```
 
-Most CLI commands are offline. `collect-flourish` retrieves a public embed and
-`research-ishares` runs one supported official fund-page path end to end;
-unsupported sites still require a browser agent or human collection step.
-`plan` produces a provider-neutral job contract that can be given to ChatGPT,
-Claude, Codex, or a custom API worker. The engine then validates, audits, and
-classifies the returned record. See [the user guide](docs/user-guide.md).
+Run the supported-ticker research path:
 
-The local API exposes automatic supported-ticker research, plan creation, allowlisted Flourish collection, and
-evidence research at `http://127.0.0.1:8787`. See [the API guide](docs/api.md).
-The installable ChatGPT/Codex Skill + MCP package is described in
-[the plugin guide](docs/chatgpt-plugin.md).
+```powershell
+etf-research run IVV `
+  --metric LONG_TERM_CAPITAL_GAIN `
+  --scope CURRENT_OR_LATEST
+```
 
-## Research scopes
+The command resolves IVV, reads the official iShares distribution table,
+checks the calibrated Capital Gains Center embeds, builds an evidence record,
+and runs the audit and classifier.
 
-- `CURRENT_OR_LATEST` — the latest relevant official period only.
-- `YEAR:YYYY` — every required record in that calendar year.
-- `FULL_AVAILABLE_HISTORY` — all available records, including pagination,
-  downloads, hidden rows, and relevant footnotes.
+Example summary from the documented live forward test:
 
-A result only applies to its stated scope.
+```json
+{
+  "evidence_status": "CONFIRMED",
+  "coverage": {
+    "fund_page_checked": true,
+    "issuer_tax_or_distribution_center_checked": true,
+    "footnotes_checked": true
+  },
+  "finding": "ZERO",
+  "classification": "UNKNOWN"
+}
+```
 
-## Repository map
+The iShares long-term capital-gain rule is still `calibrating`, so the engine
+preserves the explicit zero finding without promoting it to a final `NO`.
+
+## How it fits together
 
 ```text
-src/etf_disclosures/      deterministic validation and classification
-                           plus provider-neutral collection planning
-adapters/                 issuer-specific source and interpretation rules
-schemas/                  portable JSON schemas
-examples/                 synthetic evidence records
-tests/                    behavioral tests for safety invariants
-skill/                    source skills for evidence collection and calibration
-plugins/                  installable ChatGPT/Codex plugin package
-docs/                     product, workflow, and integration documentation
+User or AI client
+       |
+       +-- CLI / JSON API / MCP
+       |
+       v
+Research plan + issuer adapter
+       |
+       v
+Official-source collectors
+       |
+       v
+Evidence record
+       |
+       +-- schema and domain validation
+       +-- scope-specific coverage audit
+       +-- metric maturity check
+       |
+       v
+Finding + YES / NO / UNKNOWN + audit trail
 ```
 
-## Adding an issuer
+The Skill tells an AI how to conduct the research. MCP exposes controlled tools
+that call the Python harness. The harness owns collection, validation, coverage,
+and classification rules. The Plugin packages the Skill and local MCP
+configuration for ChatGPT/Codex installation.
 
-1. Copy `adapters/template.json` and document the issuer's official source
-   hierarchy, native metric, fields, scope requirements, and negative rule.
-2. Keep the adapter in `draft` or `calibrating` while collecting approved cases.
-3. Add one ordinary case and one edge case as regression fixtures.
-4. Mark the adapter `verified` only after its interpretation has been reviewed.
+## CLI
 
-Maturity is tracked per metric. An unverified metric can organize evidence but
-cannot emit `YES` or `NO`, even when another metric for that issuer is verified.
+| Command | Purpose |
+| --- | --- |
+| `etf-research run` | Resolve a supported ticker and execute issuer research |
+| `etf-research plan` | Create a provider-neutral collection plan |
+| `etf-research research-ishares` | Research a supplied iShares fund URL |
+| `etf-research collect-flourish` | Collect an allowlisted Flourish embed |
+| `etf-research research` | Audit and classify an evidence record |
+| `etf-research validate` | Validate an evidence record |
+| `etf-research serve` | Start the local JSON API on `127.0.0.1:8787` |
 
-## Boundaries
+See the [user guide](docs/user-guide.md) and [API reference](docs/api.md) for
+request examples.
 
-- Search results and third-party sites may help locate a source, but are not
-  evidence.
-- Distribution data and realized-gain data are not interchangeable.
-- Absence from a list is not zero unless a verified issuer rule explicitly says
-  so.
-- The framework reports issuer-published information; it does not provide tax,
-  legal, or investment advice.
+## ChatGPT and Codex
 
-## Current status
+Build the plugin archive:
 
-This is a v0.3 beta framework. The iShares and Vanguard adapters remain
-`calibrating`, and BondBloxx remains `draft`; real issuer research should stay
-`UNKNOWN` until approved cases justify marking an adapter `verified`.
+```powershell
+python scripts/build_plugin_zip.py
+```
 
-The first documented forward test is [IVV for 2025](docs/forward-test-ivv.md).
-It intentionally remains `REVIEW_REQUIRED` because not every official source
-path was fully extracted.
+The output is written to:
 
-The CLI can also extract the public data object from issuer-embedded Flourish
-visualizations. The live parser was forward-tested against iShares' 2026
-mid-year capital-gains visualization and recovered positive BDVL, BIDD, BILT,
-and IALT rows without treating them as verified adapter outcomes.
+```text
+dist/etf-distribution-research-plugin.zip
+```
 
-The iShares fund-page collector has also been live-tested end to end against
-IVV: official table extraction produced confirmed issuer-native evidence and a
-positive finding, while the calibrating metric correctly kept the normalized
-classification `UNKNOWN`.
+For local MCP tools, install the MCP extra:
 
-The automatic IVV path is documented in
-[the 2026-12-10 forward test](docs/forward-test-ivv-automatic.md). It resolves
-the fund URL, reads the official fund table and calibrated Capital Gains Center
-embeds, and completes the requested current coverage without treating absence
-from a gains list as zero.
+```powershell
+python -m pip install -e ".[mcp]"
+```
+
+The MCP server exposes:
+
+- `research_ticker`
+- `create_plan`
+- `research_ishares`
+- `collect_flourish`
+- `research_evidence`
+
+The bundled Skill also has a browser-only fallback. It can guide research when
+MCP is unavailable, but deterministic audit and classification require the
+Python tools. Installation and deployment options are covered in the
+[ChatGPT/Codex plugin guide](docs/chatgpt-plugin.md).
+
+## Evidence rules
+
+Observations use explicit value states:
+
+- `EXPLICIT_VALUE`
+- `EXPLICIT_ZERO`
+- `NOT_APPLICABLE`
+- `NOT_REPORTED`
+- `MISSING`
+- `DASH_UNDEFINED`
+
+Only `EXPLICIT_ZERO` may support a negative conclusion. Search snippets and
+third-party aggregators can help locate a source, but they cannot confirm a
+result. A definitive classification also requires confirmed evidence, complete
+coverage for the requested scope, and a verified metric rule.
+
+Research scopes are:
+
+- `CURRENT_OR_LATEST`
+- `YEAR:YYYY`
+- `FULL_AVAILABLE_HISTORY`
+
+Results never extend beyond their stated scope.
+
+## Add an issuer or ticker
+
+Issuer logic lives in `adapters/`. Each metric defines its native field,
+maturity, negative rule, allowed domains, and required coverage by scope.
+
+To add an issuer:
+
+1. Copy `adapters/template.json`.
+2. Document the official source hierarchy and native metric.
+3. Add ordinary and edge-case fixtures.
+4. Keep the metric `draft` or `calibrating` until reviewed cases support
+   promotion to `verified`.
+
+Supported iShares ticker mappings live in `adapters/ishares-funds.json`. The
+resolver accepts only listed tickers; unknown tickers return an error.
+
+## Project status
+
+This is a v0.3 beta. The complete IVV current-period path has been tested live
+against the official iShares fund page and Capital Gains Center embeds. The
+test is documented in
+[Automatic IVV forward test](docs/forward-test-ivv-automatic.md).
+
+The next milestone is a reviewed golden-case suite covering positive, zero,
+ambiguous, paginated, inaccessible, and fund-history cases. Those cases will
+determine which iShares metrics can move from `calibrating` to `verified`.
+After that, the same workflow will be applied to a second issuer.
+
+## Repository layout
+
+```text
+adapters/                 issuer rules and supported ticker mappings
+docs/                     architecture, usage, API, and forward tests
+examples/                 evidence-record examples
+plugins/                  installable ChatGPT/Codex plugin
+schemas/                  JSON schemas
+scripts/                  packaging and live smoke tests
+skill/                    source research and calibration skills
+src/etf_disclosures/      collectors, engine, API, CLI, and MCP server
+tests/                    behavioral and protocol tests
+```
+
+## Development
+
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python scripts/live_mcp_smoke.py
+```
+
+Contributions that change interpretation or negative rules should include
+first-party evidence and regression cases. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Disclaimer
+
+This project reports issuer-published information. It does not provide tax,
+legal, or investment advice, and it does not forecast future distributions.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
