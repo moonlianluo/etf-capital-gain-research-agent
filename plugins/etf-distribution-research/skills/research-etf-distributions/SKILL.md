@@ -16,8 +16,9 @@ Identify the ticker, requested metric, and scope: `CURRENT_OR_LATEST`,
 
 ## Workflow
 
-1. If the `etf_distribution_research` tools are available, call `create_plan`
-   before collecting. For iShares fund pages, call `research_ishares`; for an
+1. If the `etf_distribution_research` tools are available, call `research_ticker`
+   for a supported ticker. Use `create_plan` before browser-based collection
+   when automatic resolution is unsupported. For a supplied iShares URL, call `research_ishares`; for an
    issuer-embedded Flourish table, use `collect_flourish`. Submit manually
    collected records to `research_evidence`.
 2. Without those tools, use available web/browser tools to resolve the fund and

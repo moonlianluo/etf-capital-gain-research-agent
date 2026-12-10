@@ -10,8 +10,7 @@ from etf_disclosures.mcp_server import mcp
 
 async def main() -> None:
     async with Client(mcp) as client:
-        response = await client.call_tool("research_ishares", {
-            "url": "https://www.ishares.com/us/products/239726/ivv",
+        response = await client.call_tool("research_ticker", {
             "ticker": "IVV",
             "metric": "ORDINARY_DISTRIBUTION",
             "scope": "CURRENT_OR_LATEST",

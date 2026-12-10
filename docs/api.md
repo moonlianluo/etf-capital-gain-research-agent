@@ -50,3 +50,13 @@ input returns `413`, and an unreachable upstream collector returns `502`.
 
 Runs official-page collection, coverage audit, and classification in one call.
 Only `https://www.ishares.com/` fund URLs are accepted.
+
+### `POST /v1/run`
+
+```json
+{"ticker":"IVV","issuer_id":"ishares","metric":"LONG_TERM_CAPITAL_GAIN","scope":"CURRENT_OR_LATEST"}
+```
+
+Resolves a supported ticker and runs fund-page plus Capital Gains Center
+collection. The supported registry currently contains IVV and BDVL. Unknown
+tickers fail explicitly instead of being guessed.

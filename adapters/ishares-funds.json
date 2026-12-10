@@ -1,0 +1,10 @@
+{
+  "IVV": {
+    "fund_name": "iShares Core S&P 500 ETF",
+    "fund_url": "https://www.ishares.com/us/products/239726/ivv"
+  },
+  "BDVL": {
+    "fund_name": "iShares Disciplined Volatility Equity Active ETF",
+    "fund_url": "https://www.ishares.com/us/products/345327/ishares-disciplined-volatility-equity-active-etf"
+  }
+}

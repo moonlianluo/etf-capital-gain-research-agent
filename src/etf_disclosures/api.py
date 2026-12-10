@@ -10,6 +10,7 @@ from urllib.error import URLError
 from .collector import collect_flourish_rows, create_research_plan
 from .engine import audit_record, classify_record, load_adapter
 from .ishares import research_ishares_fund_page
+from .ishares_research import load_fund_registry, research_ishares_ticker
 
 MAX_BODY_BYTES = 1_000_000
 
@@ -71,6 +72,16 @@ def dispatch(method: str, path: str, body: dict[str, Any] | None, project_root: 
             return 200, research_ishares_fund_page(
                 str(body.get("url", "")), str(body.get("ticker", "")),
                 str(body.get("metric", "")), str(body.get("scope", "CURRENT_OR_LATEST")), adapter)
+        if path == "/v1/run":
+            issuer_id = str(body.get("issuer_id", "ishares"))
+            if issuer_id != "ishares":
+                raise ValueError("Automated ticker research currently supports only issuer_id=ishares")
+            adapter = _adapter(project_root, issuer_id)
+            registry = load_fund_registry(project_root / "adapters" / "ishares-funds.json")
+            return 200, research_ishares_ticker(str(body.get("ticker", "")),
+                                                str(body.get("metric", "")),
+                                                str(body.get("scope", "CURRENT_OR_LATEST")),
+                                                adapter, registry)
     except URLError as error:
         return 502, {"error": "upstream_unavailable", "detail": str(error.reason)}
     except (KeyError, TypeError, ValueError) as error:

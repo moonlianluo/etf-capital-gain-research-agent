@@ -10,6 +10,7 @@ from .api import dispatch
 from .collector import create_research_plan
 from .engine import audit_record, classify_record, load_adapter
 from .ishares import research_ishares_fund_page
+from .ishares_research import load_fund_registry, research_ishares_ticker
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -38,6 +39,15 @@ def build_server() -> MCPServer:
                          scope: str = "CURRENT_OR_LATEST") -> dict[str, Any]:
         """Collect an iShares fund distribution table and run audit and classification."""
         return research_ishares_fund_page(url, ticker, metric, scope, _adapter("ishares"))
+
+    @server.tool()
+    def research_ticker(ticker: str, metric: str, scope: str = "CURRENT_OR_LATEST",
+                        issuer_id: str = "ishares") -> dict[str, Any]:
+        """Resolve a supported ticker, collect issuer sources, and return evidence, audit, and result."""
+        if issuer_id != "ishares":
+            raise ValueError("Automated ticker research currently supports only issuer_id=ishares")
+        registry = load_fund_registry(ROOT / "adapters" / "ishares-funds.json")
+        return research_ishares_ticker(ticker, metric, scope, _adapter("ishares"), registry)
 
     @server.tool()
     def collect_flourish(source: str, issuer_id: str = "ishares",

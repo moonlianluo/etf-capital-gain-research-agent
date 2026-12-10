@@ -63,6 +63,17 @@ The output deliberately separates confirmed observations from metric maturity.
 A calibrating metric can produce a `POSITIVE` finding while its normalized
 classification remains `UNKNOWN`.
 
+For a supported ticker, omit the URL entirely:
+
+```powershell
+etf-research run IVV --metric LONG_TERM_CAPITAL_GAIN `
+  --scope CURRENT_OR_LATEST
+```
+
+This resolves the fund from `adapters/ishares-funds.json`, collects the fund
+table, checks calibrated official Capital Gains Center embeds, and merges the
+coverage. Use adapter calibration to add a ticker; the resolver never guesses.
+
 ## Use as a local API worker
 
 ```powershell

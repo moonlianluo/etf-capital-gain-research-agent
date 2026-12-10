@@ -56,6 +56,7 @@ The framework keeps two layers distinct:
 python -m pip install -e ".[dev]"
 etf-research validate examples/ishares-confirmed.json
 etf-research plan IVV --issuer ishares --metric LONG_TERM_CAPITAL_GAIN --scope YEAR:2025
+etf-research run IVV --metric LONG_TERM_CAPITAL_GAIN --scope CURRENT_OR_LATEST
 etf-research classify examples/ishares-confirmed.json
 etf-research audit examples/ishares-confirmed.json
 etf-research research examples/ishares-confirmed.json
@@ -75,7 +76,7 @@ unsupported sites still require a browser agent or human collection step.
 Claude, Codex, or a custom API worker. The engine then validates, audits, and
 classifies the returned record. See [the user guide](docs/user-guide.md).
 
-The local API exposes plan creation, allowlisted Flourish collection, and
+The local API exposes automatic supported-ticker research, plan creation, allowlisted Flourish collection, and
 evidence research at `http://127.0.0.1:8787`. See [the API guide](docs/api.md).
 The installable ChatGPT/Codex Skill + MCP package is described in
 [the plugin guide](docs/chatgpt-plugin.md).
@@ -126,7 +127,7 @@ cannot emit `YES` or `NO`, even when another metric for that issuer is verified.
 
 ## Current status
 
-This is a v0.2 beta framework. The iShares and Vanguard adapters remain
+This is a v0.3 beta framework. The iShares and Vanguard adapters remain
 `calibrating`, and BondBloxx remains `draft`; real issuer research should stay
 `UNKNOWN` until approved cases justify marking an adapter `verified`.
 
@@ -143,6 +144,12 @@ The iShares fund-page collector has also been live-tested end to end against
 IVV: official table extraction produced confirmed issuer-native evidence and a
 positive finding, while the calibrating metric correctly kept the normalized
 classification `UNKNOWN`.
+
+The automatic IVV path is documented in
+[the 2026-12-10 forward test](docs/forward-test-ivv-automatic.md). It resolves
+the fund URL, reads the official fund table and calibrated Capital Gains Center
+embeds, and completes the requested current coverage without treating absence
+from a gains list as zero.
 
 ## License
 

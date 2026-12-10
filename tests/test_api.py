@@ -93,3 +93,12 @@ def test_ishares_research_endpoint_rejects_non_ishares_url():
     }, ROOT)
     assert status == 400
     assert "iShares collector" in payload["detail"]
+
+
+def test_run_endpoint_rejects_unsupported_ticker_before_network():
+    status, payload = dispatch("POST", "/v1/run", {
+        "ticker": "NOPE", "issuer_id": "ishares",
+        "metric": "LONG_TERM_CAPITAL_GAIN", "scope": "CURRENT_OR_LATEST",
+    }, ROOT)
+    assert status == 400
+    assert "Unsupported iShares ticker" in payload["detail"]

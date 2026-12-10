@@ -41,10 +41,10 @@ def extract_flourish_data(html_text: str) -> dict[str, Any]:
     }
 
 
-def load_source(source: str) -> str:
+def load_source(source: str, timeout: int = 15) -> str:
     if source.startswith(("https://", "http://")):
         request = Request(source, headers={"User-Agent": "etf-official-distribution-research/0.1"})
-        with urlopen(request, timeout=30) as response:
+        with urlopen(request, timeout=timeout) as response:
             return response.read().decode("utf-8")
     return Path(source).read_text(encoding="utf-8")
 

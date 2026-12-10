@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "etf-distribution-research",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Research ETF distributions from first-party issuer evidence with explicit coverage and uncertainty.",
   "author": {"name": "moonlianluo"},
   "repository": "https://github.com/moonlianluo/etf-capital-gain-research-agent",

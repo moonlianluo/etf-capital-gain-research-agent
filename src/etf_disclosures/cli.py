@@ -9,6 +9,7 @@ from .collector import collect_flourish_rows, create_research_plan
 from .engine import audit_record, classify_record, load_adapter, validate_record
 from .flourish import extract_flourish_data, load_source, normalize_capital_gain_rows
 from .ishares import research_ishares_fund_page
+from .ishares_research import load_fund_registry, research_ishares_ticker
 
 
 def _read_json(path: str) -> dict:
@@ -46,6 +47,11 @@ def main() -> int:
     ishares_parser.add_argument("--ticker", required=True)
     ishares_parser.add_argument("--metric", required=True)
     ishares_parser.add_argument("--scope", default="CURRENT_OR_LATEST")
+    run_parser = subparsers.add_parser("run", help="Resolve a supported ticker and run issuer research")
+    run_parser.add_argument("ticker")
+    run_parser.add_argument("--issuer", default="ishares")
+    run_parser.add_argument("--metric", required=True)
+    run_parser.add_argument("--scope", default="CURRENT_OR_LATEST")
     args = parser.parse_args()
 
     if args.command == "extract-flourish":
@@ -65,6 +71,15 @@ def main() -> int:
         project_root = Path(__file__).resolve().parents[2]
         adapter = load_adapter(project_root / "adapters" / "ishares.json")
         print(json.dumps(research_ishares_fund_page(args.url, args.ticker, args.metric, args.scope, adapter),
+                         indent=2, ensure_ascii=False))
+        return 0
+    if args.command == "run":
+        if args.issuer != "ishares":
+            parser.error("Automated ticker research currently supports only --issuer ishares")
+        project_root = Path(__file__).resolve().parents[2]
+        adapter = load_adapter(project_root / "adapters" / "ishares.json")
+        registry = load_fund_registry(project_root / "adapters" / "ishares-funds.json")
+        print(json.dumps(research_ishares_ticker(args.ticker, args.metric, args.scope, adapter, registry),
                          indent=2, ensure_ascii=False))
         return 0
 

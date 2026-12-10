@@ -4,6 +4,15 @@
   "status": "calibrating",
   "allowed_domains": ["ishares.com", "flo.uri.sh"],
   "source_priority": ["individual fund distribution history", "issuer-hosted official distribution file"],
+  "capital_gains_center": {
+    "url": "https://www.ishares.com/us/capital-gains-distributions",
+    "seed_verified_at": "2026-12-10",
+    "known_embeds": [
+      "https://flo.uri.sh/visualisation/31129894/embed",
+      "https://flo.uri.sh/visualisation/31110998/embed",
+      "https://flo.uri.sh/visualisation/30160034/embed"
+    ]
+  },
   "scope_requirements": {
     "CURRENT_OR_LATEST": "inspect the latest relevant distribution rows",
     "YEAR": "inspect every distribution row in the requested year",

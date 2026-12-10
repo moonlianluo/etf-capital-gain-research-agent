@@ -35,8 +35,8 @@ The compatibility manifest starts the server with:
 python -m etf_disclosures.mcp_server
 ```
 
-It exposes `create_plan`, `research_ishares`, `collect_flourish`, and
-`research_evidence`. The repo marketplace at `.agents/plugins/marketplace.json`
+It exposes `research_ticker`, `create_plan`, `research_ishares`,
+`collect_flourish`, and `research_evidence`. The repo marketplace at `.agents/plugins/marketplace.json`
 makes the plugin discoverable in supported local ChatGPT desktop/Codex clients.
 
 For ChatGPT on the web, run the MCP server with Streamable HTTP on trusted
