@@ -62,18 +62,23 @@ etf-research research examples/ishares-confirmed.json
 etf-research extract-flourish https://flo.uri.sh/visualisation/30160034/embed
 etf-research normalize-flourish https://flo.uri.sh/visualisation/30160034/embed
 etf-research collect-flourish https://flo.uri.sh/visualisation/30160034/embed --ticker BDVL
+etf-research research-ishares https://www.ishares.com/us/products/239726/ivv --ticker IVV --metric ORDINARY_DISTRIBUTION
 etf-research serve
+python scripts/build_plugin_zip.py
 python -m pytest -q
 ```
 
-Most CLI commands are offline. `collect-flourish` can retrieve a public embed;
-all other evidence collection remains an explicit browser-agent or human step.
+Most CLI commands are offline. `collect-flourish` retrieves a public embed and
+`research-ishares` runs one supported official fund-page path end to end;
+unsupported sites still require a browser agent or human collection step.
 `plan` produces a provider-neutral job contract that can be given to ChatGPT,
 Claude, Codex, or a custom API worker. The engine then validates, audits, and
 classifies the returned record. See [the user guide](docs/user-guide.md).
 
 The local API exposes plan creation, allowlisted Flourish collection, and
 evidence research at `http://127.0.0.1:8787`. See [the API guide](docs/api.md).
+The installable ChatGPT/Codex Skill + MCP package is described in
+[the plugin guide](docs/chatgpt-plugin.md).
 
 ## Research scopes
 
@@ -93,7 +98,8 @@ adapters/                 issuer-specific source and interpretation rules
 schemas/                  portable JSON schemas
 examples/                 synthetic evidence records
 tests/                    behavioral tests for safety invariants
-skill/                    optional Codex skill for evidence collection
+skill/                    source skills for evidence collection and calibration
+plugins/                  installable ChatGPT/Codex plugin package
 docs/                     product, workflow, and integration documentation
 ```
 
@@ -120,7 +126,7 @@ cannot emit `YES` or `NO`, even when another metric for that issuer is verified.
 
 ## Current status
 
-This is a v0.1 framework. The iShares and Vanguard adapters remain
+This is a v0.2 beta framework. The iShares and Vanguard adapters remain
 `calibrating`, and BondBloxx remains `draft`; real issuer research should stay
 `UNKNOWN` until approved cases justify marking an adapter `verified`.
 
@@ -132,6 +138,11 @@ The CLI can also extract the public data object from issuer-embedded Flourish
 visualizations. The live parser was forward-tested against iShares' 2026
 mid-year capital-gains visualization and recovered positive BDVL, BIDD, BILT,
 and IALT rows without treating them as verified adapter outcomes.
+
+The iShares fund-page collector has also been live-tested end to end against
+IVV: official table extraction produced confirmed issuer-native evidence and a
+positive finding, while the calibrating metric correctly kept the normalized
+classification `UNKNOWN`.
 
 ## License
 

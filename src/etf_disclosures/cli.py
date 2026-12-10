@@ -8,6 +8,7 @@ from .api import serve
 from .collector import collect_flourish_rows, create_research_plan
 from .engine import audit_record, classify_record, load_adapter, validate_record
 from .flourish import extract_flourish_data, load_source, normalize_capital_gain_rows
+from .ishares import research_ishares_fund_page
 
 
 def _read_json(path: str) -> dict:
@@ -40,6 +41,11 @@ def main() -> int:
     serve_parser = subparsers.add_parser("serve", help="Run the local JSON API worker")
     serve_parser.add_argument("--host", default="127.0.0.1")
     serve_parser.add_argument("--port", type=int, default=8787)
+    ishares_parser = subparsers.add_parser("research-ishares", help="Run the iShares fund-page collector end to end")
+    ishares_parser.add_argument("url")
+    ishares_parser.add_argument("--ticker", required=True)
+    ishares_parser.add_argument("--metric", required=True)
+    ishares_parser.add_argument("--scope", default="CURRENT_OR_LATEST")
     args = parser.parse_args()
 
     if args.command == "extract-flourish":
@@ -54,6 +60,12 @@ def main() -> int:
         return 0
     if args.command == "serve":
         serve(args.host, args.port)
+        return 0
+    if args.command == "research-ishares":
+        project_root = Path(__file__).resolve().parents[2]
+        adapter = load_adapter(project_root / "adapters" / "ishares.json")
+        print(json.dumps(research_ishares_fund_page(args.url, args.ticker, args.metric, args.scope, adapter),
+                         indent=2, ensure_ascii=False))
         return 0
 
     project_root = Path(__file__).resolve().parents[2]

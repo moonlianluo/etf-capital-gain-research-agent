@@ -9,6 +9,7 @@ from urllib.error import URLError
 
 from .collector import collect_flourish_rows, create_research_plan
 from .engine import audit_record, classify_record, load_adapter
+from .ishares import research_ishares_fund_page
 
 MAX_BODY_BYTES = 1_000_000
 
@@ -65,6 +66,11 @@ def dispatch(method: str, path: str, body: dict[str, Any] | None, project_root: 
                 raise ValueError("source must be an HTTP(S) URL on the issuer adapter allowlist")
             ticker = body.get("ticker")
             return 200, flourish_collector(source, str(ticker) if ticker is not None else None)
+        if path == "/v1/research/ishares":
+            adapter = _adapter(project_root, "ishares")
+            return 200, research_ishares_fund_page(
+                str(body.get("url", "")), str(body.get("ticker", "")),
+                str(body.get("metric", "")), str(body.get("scope", "CURRENT_OR_LATEST")), adapter)
     except URLError as error:
         return 502, {"error": "upstream_unavailable", "detail": str(error.reason)}
     except (KeyError, TypeError, ValueError) as error:

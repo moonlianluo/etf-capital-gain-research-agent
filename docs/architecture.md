@@ -42,6 +42,15 @@ normalizes public issuer-embedded rows, optionally filters a ticker, and always
 returns `REVIEW_REQUIRED`; column mapping and footnote review must occur before
 the rows become confirmed evidence.
 
+The iShares fund-page collector is the first complete live path. It parses the
+official distribution table, filters by requested scope, checks whether visible
+date boundaries establish year coverage, creates the evidence record, and runs
+the existing audit and classifier. It does not bypass metric maturity.
+
+The optional MCP server exposes planning, iShares research, Flourish collection,
+and evidence research as typed tools. The bundled Skill defines their sequence
+and the browser-only fallback.
+
 ## Local API boundary
 
 The standard-library HTTP worker exposes the same plan, collection, audit, and

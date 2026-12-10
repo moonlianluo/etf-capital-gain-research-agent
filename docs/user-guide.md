@@ -51,6 +51,18 @@ etf-research collect-flourish <embed-url> --ticker BDVL
 This produces a collection artifact, not a confirmed conclusion. Review its
 column meanings and footnotes, then map it into an evidence record.
 
+For a supported iShares fund page, run collection, audit, and classification
+in one command:
+
+```powershell
+etf-research research-ishares <official-fund-url> --ticker IVV `
+  --metric ORDINARY_DISTRIBUTION --scope CURRENT_OR_LATEST
+```
+
+The output deliberately separates confirmed observations from metric maturity.
+A calibrating metric can produce a `POSITIVE` finding while its normalized
+classification remains `UNKNOWN`.
+
 ## Use as a local API worker
 
 ```powershell

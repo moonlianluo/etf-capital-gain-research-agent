@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research ETF Distributions"
+  short_description: "Audit first-party ETF distribution evidence"
+  default_prompt: "Use @research-etf-distributions to research this ETF distribution question from issuer-owned sources."
+policy:
+  allow_implicit_invocation: true

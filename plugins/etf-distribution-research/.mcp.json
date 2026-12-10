@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "etf_distribution_research": {
+      "command": "python",
+      "args": ["-m", "etf_disclosures.mcp_server"]
+    }
+  }
+}

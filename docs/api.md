@@ -41,3 +41,12 @@ Send `{"record": <evidence-record>}`. The response contains `audit` and
 
 Requests are limited to 1 MB. Invalid client input returns `400`, oversized
 input returns `413`, and an unreachable upstream collector returns `502`.
+
+### `POST /v1/research/ishares`
+
+```json
+{"url":"https://www.ishares.com/us/products/239726/ivv","ticker":"IVV","metric":"ORDINARY_DISTRIBUTION","scope":"CURRENT_OR_LATEST"}
+```
+
+Runs official-page collection, coverage audit, and classification in one call.
+Only `https://www.ishares.com/` fund URLs are accepted.

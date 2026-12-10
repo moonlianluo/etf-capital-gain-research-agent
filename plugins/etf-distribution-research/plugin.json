@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "etf-distribution-research",
+  "version": "0.2.0",
+  "description": "Research ETF distributions from first-party issuer evidence with explicit coverage and uncertainty.",
+  "author": {"name": "moonlianluo"},
+  "repository": "https://github.com/moonlianluo/etf-capital-gain-research-agent",
+  "license": "MIT",
+  "keywords": ["ETF", "distributions", "capital gains", "research"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ETF Distribution Research",
+        "shortDescription": "First-party ETF distribution research",
+        "longDescription": "Collect and audit issuer-published ETF distribution evidence without converting missing data into zero.",
+        "developerName": "moonlianluo",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "defaultPrompt": [
+          "Research IVV long-term capital-gain distributions for YEAR:2025.",
+          "Audit this ETF distribution answer against first-party evidence."
+        ]
+      }
+    }
+  }
+}

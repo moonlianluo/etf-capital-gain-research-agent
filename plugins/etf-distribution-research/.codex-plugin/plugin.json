@@ -1,0 +1,7 @@
+{
+  "name": "etf-distribution-research",
+  "version": "0.2.0",
+  "description": "Research ETF distributions from first-party issuer evidence.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

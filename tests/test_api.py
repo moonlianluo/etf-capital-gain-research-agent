@@ -84,3 +84,12 @@ def test_research_endpoint_rejects_missing_record():
     status, payload = dispatch("POST", "/v1/research", {}, ROOT)
     assert status == 400
     assert payload["error"] == "invalid_request"
+
+
+def test_ishares_research_endpoint_rejects_non_ishares_url():
+    status, payload = dispatch("POST", "/v1/research/ishares", {
+        "url": "https://example.com/ivv", "ticker": "IVV",
+        "metric": "ORDINARY_DISTRIBUTION", "scope": "CURRENT_OR_LATEST",
+    }, ROOT)
+    assert status == 400
+    assert "iShares collector" in payload["detail"]
